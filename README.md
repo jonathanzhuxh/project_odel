@@ -2,7 +2,7 @@
 
 **Cutting regulatory month-end close from 6 days to 30 minutes with zero IT resources — by moving data cleaning from month-end to 5 minutes every working day.**
 
-> **[▶ Launch Interactive Visual Case Study (EN / 中文)](https://jonathanzhuxh.github.io/Project_ODEL/)**  
+> **[▶ Launch Interactive Visual Case Study (EN / 中文)](https://jonathanzhuxh.github.io/project_odel/)**  
 > *Best for recruiters, hiring managers, and business leaders: includes a 22-day temporal calendar comparison, a clickable end-to-end flow map, a 5-layer data model explorer (with OD & EL sample rows), and the handover lesson that led to Project CRRA.*
 
 > *Disclaimer: This repository contains no proprietary code or data. The institution is anonymised, and all diagrams and sample records are redrawn/synthetic.*
@@ -63,12 +63,12 @@
 
 The handover on departure exposed a gap the automation hadn't addressed: colleagues who inherited the system could **run** it fluently, but couldn't **evolve** it when upstream formats changed. *Automation without capability transfer is not sustainable digitalisation — it is a dependency with a lower headcount.*
 
-That gap became the central design constraint of my next project, **[Project CRRA](https://github.com/jonathanzhuxh/Project_CRRA)**, which scaled to 900+ reports, achieved zero handover disruption, and even outlived its software platform.
+That gap became the central design constraint of my next project, **[Project CRRA](https://github.com/jonathanzhuxh/project_crra)**, which scaled to 900+ reports, achieved zero handover disruption, and even outlived its software platform.
 
 ---
 
 ## Part of a Three-Project Trilogy
 
 1. **Project ODEL (2021 — This Repo / Prequel)** — Real-world case study: Daily Hygiene & 5-layer data modelling (6 days → 30 min).
-2. **[Project CRRA (2023–2024 — The Sequel)](https://github.com/jonathanzhuxh/Project_CRRA)** — Real-world case study: scaling Sustainable Digitalisation to 900+ reports across 20+ branches.
-3. **[Project Applepie (Cross-Industry Blueprint)](https://github.com/jonathanzhuxh/Project_Apple_Pie)** — De-banked, cross-industry enterprise data operations blueprint distilling 10 methodologies into an AI + Python/SQL + White-Box Web Dashboard architecture.
+2. **[Project CRRA (2023–2024 — The Sequel)](https://github.com/jonathanzhuxh/project_crra)** — Real-world case study: scaling Sustainable Digitalisation to 900+ reports across 20+ branches.
+3. **[Project Applepie (Cross-Industry Blueprint)](https://github.com/jonathanzhuxh/project_apple_pie)** — De-banked, cross-industry enterprise data operations blueprint distilling 10 methodologies into an AI + Python/SQL + White-Box Web Dashboard architecture.
