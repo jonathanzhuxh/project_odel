@@ -69,7 +69,7 @@ The distinction matters. Manual entry is not the same as unstructured entry. EL 
 
 The workflow design is the core of this project. The automation came later. The design came first.
 
-![ODEL Data Flow](assets/odel.png)
+![ODEL Data Flow](assets/odel_flow_light.svg)
 
 *Reading the diagram:*
 
