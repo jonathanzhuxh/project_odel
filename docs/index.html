@@ -672,6 +672,167 @@
       text-align: center; padding: 40px 0 24px; font-size: 12.5px;
       color: var(--muted); position: relative; z-index: 1;
     }
+    /* ── Two-Layer Navigation & Story Theater ── */
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .hero-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 600; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .hero-btn.primary {
+      background: var(--heading); color: #ffffff;
+      border: 1px solid var(--heading);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-btn.primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+    .hero-btn.ghost {
+      background: var(--surface); color: var(--heading);
+      border: 1px solid var(--border-strong);
+    }
+    .hero-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .layer-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .layer-banner.l1 {
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 70%);
+      border-color: #fde68a;
+    }
+    .layer-banner.l2 {
+      background: linear-gradient(135deg, #eff6ff 0%, #ffffff 70%);
+      border-color: #bfdbfe;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+    .layer-pill {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px; border-radius: 6px;
+    }
+    .layer-banner.l1 .layer-pill { background: #fef3c7; color: #92400e; }
+    .layer-banner.l2 .layer-pill { background: #dbeafe; color: #1e40af; }
+    .layer-banner-text {
+      font-size: 13.5px; color: var(--body); font-weight: 500; flex: 1;
+    }
+
+    .story-theater {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .story-top {
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .story-chapters {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .story-ch-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 12px; font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .story-ch-btn:hover { border-color: var(--border-strong); color: var(--heading); }
+    .story-ch-btn.active {
+      background: var(--heading); border-color: var(--heading); color: #ffffff;
+    }
+    .story-progress {
+      font-family: var(--font-mono);
+      font-size: 11.5px; font-weight: 600; color: var(--muted);
+    }
+
+    .story-stage {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 28px;
+      padding: 30px 28px;
+      align-items: center;
+      min-height: 350px;
+    }
+    @media (max-width: 820px) {
+      .story-stage { grid-template-columns: 1fr; padding: 22px 18px; gap: 20px; }
+    }
+    .story-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .story-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 800; color: var(--heading);
+      line-height: 1.22; letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .story-copy p {
+      font-size: 15px; line-height: 1.78; color: var(--body);
+      margin-bottom: 12px;
+    }
+    .story-takeaway {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-size: 13.25px; font-weight: 600; color: #1e3a8a;
+      line-height: 1.55;
+    }
+    .story-visual {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 260px;
+    }
+    .story-visual svg { width: 100%; height: auto; display: block; max-width: 420px; }
+
+    .story-footer {
+      border-top: 1px solid var(--border);
+      padding: 14px 22px;
+      background: #fcfdff;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .story-nav-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px; font-weight: 600; color: var(--heading);
+      cursor: pointer; transition: all 0.18s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .story-nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .story-nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .story-nav-btn.primary {
+      background: var(--accent); border-color: var(--accent); color: #ffffff;
+    }
+    .story-nav-btn.primary:hover { background: var(--accent-hover); color: #ffffff; }
+
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { color: var(--accent); }
     a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -694,11 +855,11 @@
   </a>
 
   <div class="nav-links">
-    <a href="#temporal" class="nav-link"><span class="i18n-en">Daily Hygiene</span><span class="i18n-zh">每日清洁对比</span></a>
-    <a href="#interactive-flow" class="nav-link"><span class="i18n-en">Interactive Flow</span><span class="i18n-zh">交互架构图</span></a>
-    <a href="#data-model" class="nav-link"><span class="i18n-en">5-Layer Model</span><span class="i18n-zh">5 层数据模型</span></a>
-    <a href="#methodology" class="nav-link"><span class="i18n-en">Methodology</span><span class="i18n-zh">方法论与权衡</span></a>
-    <a href="#outcomes" class="nav-link"><span class="i18n-en">Handover Lesson</span><span class="i18n-zh">成果与交接反思</span></a>
+    <a href="#story-mode" class="nav-link"><span class="i18n-en">📖 The Story</span><span class="i18n-zh">📖 先听故事</span></a>
+    <a href="#temporal" class="nav-link"><span class="i18n-en">Daily Hygiene</span><span class="i18n-zh">每日清洁</span></a>
+    <a href="#interactive-flow" class="nav-link"><span class="i18n-en">Architecture</span><span class="i18n-zh">交互架构</span></a>
+    <a href="#data-model" class="nav-link"><span class="i18n-en">5-Layer Model</span><span class="i18n-zh">5 层模型</span></a>
+    <a href="#outcomes" class="nav-link"><span class="i18n-en">Handover</span><span class="i18n-zh">成果反思</span></a>
   </div>
 
   <details class="mobile-contents" id="mobileContents">
@@ -739,6 +900,17 @@
         疫情封控期间、<strong>零 IT 支持</strong>的条件下，我接手了一份毫无文档且每逢月底就要通宵 6 天的监管报送烂摊子——通过把两条业务线收归同一套 5 层数据模型、并把数据清洗从月底前置为<strong>每天 5 分钟的日常清洁</strong>，最终将月底关账压缩至 <strong>30 分钟</strong>。
       </span>
     </p>
+
+    <div class="hero-actions">
+      <a href="#story-mode" class="hero-btn primary">
+        <span class="i18n-en">📖 Layer 1: Read the 2-Min Story (Zero Jargon)</span>
+        <span class="i18n-zh">📖 第一层：先看 2 分钟白话故事（零术语）</span>
+      </a>
+      <a href="#layer-2" class="hero-btn ghost">
+        <span class="i18n-en">⚙️ Layer 2: Jump to Architecture Deep-Dive ↓</span>
+        <span class="i18n-zh">⚙️ 第二层：直达硬核架构与数据模型 ↓</span>
+      </a>
+    </div>
 
     <div class="hero-kpis">
       <div class="kpi-card">
@@ -804,6 +976,43 @@
       <span class="i18n-zh">免责声明：本页面不包含任何银行专有代码或真实客户数据。机构已脱敏，所有展示的数据样例均为基于真实 5 层模型构造的模拟数据。</span>
     </p>
   </header>
+
+  <!-- ==================== LAYER 1: INTERACTIVE STORY THEATER ==================== -->
+  <section id="story-mode">
+    <div class="layer-banner l1">
+      <span class="layer-pill">
+        <span class="i18n-en">Layer 1 · The Story (For Everyone)</span>
+        <span class="i18n-zh">第一层 · 互动故事（任何人都能看懂）</span>
+      </span>
+      <span class="layer-banner-text">
+        <span class="i18n-en">No banking or tech jargon. Click through 5 short scenes to see a banker's real headache — and how it got solved.</span>
+        <span class="i18n-zh">零金融与技术黑话。花 2 分钟点完 5 幕小故事，看看一位银行职员当年的真实烦恼与破局过程。</span>
+      </span>
+    </div>
+
+    <div class="story-theater" id="storyTheater">
+      <div class="story-top">
+        <div class="story-chapters" id="storyChapters"></div>
+        <div class="story-progress" id="storyProgress">1 / 5</div>
+      </div>
+      <div class="story-stage" id="storyStage" aria-live="polite"></div>
+      <div class="story-footer" id="storyFooter"></div>
+    </div>
+
+    <!-- Transition Banner into Layer 2 -->
+    <div id="layer-2" style="padding-top: 44px; scroll-margin-top: 72px;">
+      <div class="layer-banner l2">
+        <span class="layer-pill">
+          <span class="i18n-en">Layer 2 · Architecture &amp; Engineering Deep-Dive</span>
+          <span class="i18n-zh">第二层 · 硬核架构与业务深挖</span>
+        </span>
+        <span class="layer-banner-text">
+          <span class="i18n-en">Ready to look under the hood? Explore the 22-day calendar comparison, clickable Alteryx pipeline, 5-layer data model with sample rows, and key trade-offs below.</span>
+          <span class="i18n-zh">看懂故事后，下面正式掀开引擎盖：深入查看 22 工作日时间轴、可点击 Alteryx 流程图、5 层模型脱敏样例数据与架构权衡。</span>
+        </span>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== 01. TEMPORAL REDESIGN (DAILY HYGIENE) ==================== -->
   <section id="temporal">
@@ -1930,8 +2139,290 @@
     btn.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
   }
 
+  // ==================== LAYER 1: INTERACTIVE STORY SCENES ====================
+  const ODEL_STORY = [
+    {
+      tab: { en: '01 · Empty Desk', zh: '01 · 接手烂摊子' },
+      kicker: { en: 'ACT 1 · THE INHERITED MESS (2021)', zh: '第一幕 · 空荡荡的工位（2021）' },
+      title: { en: 'The predecessor left. No manual. And IT was locked down by COVID.', zh: '前任走了、没留说明书，疫情还把 IT 锁死了' },
+      paragraphs: {
+        en: [
+          'Imagine walking into a new job at a global bank during COVID lockdown. You are handed a mandatory monthly duty: reporting two loan products — corporate overdrafts and entrusted loans — to China\'s two financial regulators.',
+          'The catch? The colleague who used to run it had already left. There was no instruction manual, no field dictionary, and dozens of cryptic Excel sheets with no clear logic. Worse, the overseas IT team was paralysed by the pandemic — nobody was coming to build a system for you.'
+        ],
+        zh: [
+          '想象一下：2021 年疫情封控期间，你刚接手一份银行的法定报送工作——每个月必须按时向两家监管机构提交两类贷款业务的报表，错不得、迟不得。',
+          '可打开电脑一看：前任已经离职，一份操作手册、一个数据字典都没留，文件夹里躺着几十张谁也说不清来龙去脉的手工 Excel。更绝望的是，疫情导致海外技术团队全面停摆——没人能帮你写系统，只能靠自己。'
+        ]
+      },
+      takeaway: {
+        en: 'The real starting point wasn\'t "build automation" — it was surviving a completely undocumented black box.',
+        zh: '真实的起点根本不是“搞高大上的自动化”，而是面对一个毫无文档、随时可能爆雷的黑盒。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#be123c" letter-spacing="1">DAY 1 · THE INHERITED FOLDER</text>
+          <!-- Tangled Excel sheets -->
+          <rect x="24" y="46" width="110" height="54" rx="7" fill="#fff1f2" stroke="#fda4af" transform="rotate(-3 79 73)"/>
+          <text x="79" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">OD_Final_v3.xlsx</text>
+          <text x="79" y="86" text-anchor="middle" font-size="9" fill="#e11d48">??? Broken links</text>
+
+          <rect x="148" y="42" width="116" height="54" rx="7" fill="#fff1f2" stroke="#fda4af" transform="rotate(2 206 69)"/>
+          <text x="206" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">EL_Copy_2020.xlsx</text>
+          <text x="206" y="82" text-anchor="middle" font-size="9" fill="#e11d48">Manual copy-paste</text>
+
+          <rect x="74" y="110" width="130" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="139" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">SOP / Data Dictionary</text>
+          <text x="139" y="149" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e11d48">404 NOT FOUND</text>
+
+          <!-- COVID IT Stamp -->
+          <rect x="234" y="114" width="124" height="62" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="296" y="138" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">COVID LOCKDOWN</text>
+          <text x="296" y="154" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">IT Support: 0</text>
+          <text x="296" y="168" text-anchor="middle" font-size="9" fill="#b45309">Dev Budget: $0</text>
+
+          <rect x="24" y="186" width="334" height="28" rx="6" fill="#f1f5f9"/>
+          <text x="191" y="204" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Predecessor gone · No handover · Deadline still ticks</text>
+        </svg>`
+    },
+    {
+      tab: { en: '02 · 6-Day Panic', zh: '02 · 月底 6 天噩梦' },
+      kicker: { en: 'ACT 2 · THE MONTHLY CRISIS', zh: '第二幕 · 每月一次的 6 天高压救火' },
+      title: { en: '22 quiet days — followed by 6 days of frantic firefighting', zh: '平时 22 天相安无事，月底 6 天鸡飞狗跳' },
+      paragraphs: {
+        en: [
+          'Every month followed the exact same painful script: during the month, nobody cleaned the incoming loan data. So tiny typos, missing rates, and mismatched customer codes piled up silently in the dark.',
+          'Then month-end arrived. For 6 straight days, you were hunting down 3-week-old transactions, emailing other teams to reconcile totals, and stitching files by hand under a ticking deadline — while your checker hunted desperately for hidden errors.'
+        ],
+        zh: [
+          '每个月的剧本都一模一样：平时 22 个工作日没人整理数据，微小的录入错误、缺失利率、对不上的客户号，全在暗处默默越堆越高。',
+          '一到月底关账，所有烂账同时引爆——整整 6 天，你必须顶着监管倒计时，去倒查三周前的旧交易、跟别的团队反复邮件扯皮、手工拼表；连复核员（Checker）都只能提心吊胆地大海捞针排雷。'
+        ]
+      },
+      takeaway: {
+        en: 'The problem wasn\'t that there was too much work — it was that 30 days of mistakes exploded in the same 6 days.',
+        zh: '痛点根本不是工作量太大，而是整整一个月的错漏，全被攒到最没时间的那 6 天一起爆发。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#be123c" letter-spacing="1">THE MONTHLY TIME BOMB</text>
+          <!-- 22 quiet days with hidden bugs -->
+          <rect x="20" y="46" width="214" height="92" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="127" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">Days 1 – 22 (Untouched)</text>
+          <circle cx="52" cy="96" r="6" fill="#fda4af"/><circle cx="88" cy="108" r="5" fill="#fda4af"/>
+          <circle cx="128" cy="92" r="7" fill="#fb7185"/><circle cx="168" cy="112" r="6" fill="#fb7185"/>
+          <circle cx="204" cy="98" r="8" fill="#e11d48"/>
+          <text x="127" y="130" text-anchor="middle" font-size="9" fill="#be123c">Hidden errors quietly snowballing...</text>
+
+          <!-- Arrow -->
+          <path d="M 238 92 L 256 92" stroke="#e11d48" stroke-width="2.5"/>
+          <polygon points="256,87 265,92 256,97" fill="#e11d48"/>
+
+          <!-- 6-day explosion -->
+          <rect x="268" y="46" width="92" height="92" rx="9" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+          <text x="314" y="76" text-anchor="middle" font-size="22" font-weight="800" fill="#be123c">6 Days</text>
+          <text x="314" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">MONTH-END</text>
+          <text x="314" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">SCRAMBLE</text>
+          <text x="314" y="129" text-anchor="middle" font-size="8.5" fill="#e11d48">Deadline Panic</text>
+
+          <rect x="20" y="156" width="340" height="54" rx="8" fill="#fef2f2" stroke="#fecdd3"/>
+          <text x="190" y="179" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">Why it fails every month:</text>
+          <text x="190" y="197" text-anchor="middle" font-size="10" fill="#be123c">Tracing a 3-week-old typo under a deadline takes hours.</text>
+        </svg>`
+    },
+    {
+      tab: { en: '03 · Draw a Map', zh: '03 · 忍住先画地图' },
+      kicker: { en: 'ACT 3 · PAUSE BEFORE BUILDING', zh: '第三幕 · 忍住不写代码，先花两周画地图' },
+      title: { en: 'Two messy piles turned out to share one simple 5-drawer cabinet', zh: '看似两摊毫不相干的烂账，拆开后竟共用同一个五层柜子' },
+      paragraphs: {
+        en: [
+          'The bank had just rolled out a drag-and-drop automation tool (Alteryx). The temptation was to start automating on Day 1. I stopped myself: automating a messy process just produces messy errors faster.',
+          'For two full weeks, I built nothing. I only mapped what every single column actually meant. That map revealed a surprise: overdrafts and entrusted loans weren\'t two separate worlds — both were just 5 simple layers: Who borrowed → Contract → Loan Note → Changes → Collateral.'
+        ],
+        zh: [
+          '当时公司正好在推一款拖拽式自动化工具（Alteryx）。换做一般人，第一天就打开软件写脚本了。但我强迫自己停下来：把没理顺的烂流程自动化，只会更快地制造垃圾数据。',
+          '前两周我一行自动化都没写，只做了一件事——把几十张表里每个数字的含义彻底画成地图。画完恍然大悟：看似八竿子打不着的“透支”和“委贷”，底层其实共用完全相同的五层柜子：谁借的 → 什么合同 → 哪笔借据 → 怎么变的 → 谁担保。'
+        ]
+      },
+      takeaway: {
+        en: 'Once you see the shared structure, complexity collapses — every report is just a different view of the same 5 drawers.',
+        zh: '看穿底层结构的那一刻，复杂度瞬间坍塌——所有监管报表，不过是同一个五层柜子的不同切片。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#0f766e" letter-spacing="1">UNTANGLING INTO ONE 5-DRAWER CABINET</text>
+          <!-- Left two messy piles -->
+          <rect x="20" y="54" width="94" height="46" rx="7" fill="#f1f5f9" stroke="#94a3b8"/>
+          <text x="67" y="75" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">OD Spreadsheets</text>
+          <text x="67" y="90" text-anchor="middle" font-size="8.5" fill="#64748b">Daily overdrafts</text>
+
+          <rect x="20" y="128" width="94" height="46" rx="7" fill="#fffbeb" stroke="#f59e0b"/>
+          <text x="67" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">EL Spreadsheets</text>
+          <text x="67" y="164" text-anchor="middle" font-size="8.5" fill="#b45309">Entrusted loans</text>
+
+          <!-- Converging lines -->
+          <path d="M 114 77 L 154 114 M 114 151 L 154 114" stroke="#059669" stroke-width="2"/>
+          <polygon points="154,109 164,114 154,119" fill="#059669"/>
+
+          <!-- 5-drawer cabinet -->
+          <rect x="170" y="42" width="190" height="172" rx="10" fill="#ecfdf5" stroke="#34d399" stroke-width="1.5"/>
+          <rect x="182" y="52" width="166" height="25" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="265" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">1. Who Borrowed (Customer)</text>
+          <rect x="182" y="83" width="166" height="25" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="265" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">2. What Deal (Contract)</text>
+          <rect x="182" y="114" width="166" height="25" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="265" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">3. Which Drawdown (Note)</text>
+          <rect x="182" y="145" width="166" height="25" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="265" y="161" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">4. What Changed (Movement)</text>
+          <rect x="182" y="176" width="166" height="25" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+          <text x="265" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">5. Who Backs It (Guarantee)</text>
+        </svg>`
+    },
+    {
+      tab: { en: '04 · Tidy Desk', zh: '04 · 每天收拾 5 分钟' },
+      kicker: { en: 'ACT 4 · THE "TIDY DESK" INSIGHT', zh: '第四幕 · 破局关键：把月底大扫除改成每天 5 分钟' },
+      title: { en: 'A desk stays clean because you spend 5 minutes every morning, not 6 days at month-end', zh: '书桌整洁靠的不是月底大扫除，而是每天顺手收拾 5 分钟' },
+      paragraphs: {
+        en: [
+          'With the 5-layer cabinet built right inside Excel (zero IT needed!), I changed one simple habit: instead of waiting until month-end, I spent 5 minutes every working morning running a small automated flow on yesterday\'s overdrafts.',
+          'Any typo popped up within 24 hours — while everyone still remembered the deal and there was zero deadline stress. And for low-volume entrusted loans (which had no system export), typing them straight into the same clean cabinet meant downstream reports treated them identically.'
+        ],
+        zh: [
+          '用 Excel 搭好这个零 IT 依赖的五层柜子后，我只改了一个习惯：不再等月底算总账，而是每个工作日早上花 5 分钟，跑一遍轻量自动化，把昨天新发生的透支数据洗干净放进柜子。',
+          '一旦有错数，24 小时内当场暴露——大家对昨天的交易记忆犹新、毫无压力，两分钟就能修好。至于系统没有导出接口的低频委贷，只要按规矩手工填进同一个柜子，后面的报表生成照样 100% 全自动。'
+        ]
+      },
+      takeaway: {
+        en: 'You don\'t eliminate work — you move it from the worst possible day of the month to the calmest 5 minutes of each morning.',
+        zh: '真正的高手不是在高压下硬扛，而是把月底的危机拆解成每天早上最轻松的 5 分钟。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#059669" letter-spacing="1">DAILY HYGIENE → CALM MONTH-END</text>
+
+          <!-- Morning 5-min pills -->
+          <rect x="20" y="48" width="214" height="84" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="127" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Every Morning · ~5 min</text>
+          <rect x="34" y="82" width="32" height="22" rx="4" fill="#ffffff" stroke="#34d399"/><text x="50" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">5m</text>
+          <rect x="72" y="82" width="32" height="22" rx="4" fill="#ffffff" stroke="#34d399"/><text x="88" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">5m</text>
+          <rect x="110" y="82" width="32" height="22" rx="4" fill="#ffffff" stroke="#34d399"/><text x="126" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">5m</text>
+          <rect x="148" y="82" width="32" height="22" rx="4" fill="#ffffff" stroke="#34d399"/><text x="164" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">5m</text>
+          <rect x="186" y="82" width="34" height="22" rx="4" fill="#ffffff" stroke="#34d399"/><text x="203" y="97" text-anchor="middle" font-size="9" font-weight="700" fill="#047857">...</text>
+          <text x="127" y="122" text-anchor="middle" font-size="9" fill="#047857">Errors caught in 24h while context is fresh</text>
+
+          <path d="M 238 90 L 256 90" stroke="#2563eb" stroke-width="2.5"/>
+          <polygon points="256,85 265,90 256,95" fill="#2563eb"/>
+
+          <!-- 30-min close -->
+          <rect x="268" y="48" width="92" height="84" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="314" y="80" text-anchor="middle" font-size="21" font-weight="800" fill="#1d4ed8">30m</text>
+          <text x="314" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">1-CLICK CLOSE</text>
+          <text x="314" y="116" text-anchor="middle" font-size="8.5" fill="#2563eb">5 Reports Ready</text>
+
+          <rect x="20" y="150" width="340" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="190" y="173" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Checker's Job Transformed:</text>
+          <text x="190" y="192" text-anchor="middle" font-size="10" fill="#334155">From hunting errors in chaos → calmly confirming clean papers.</text>
+        </svg>`
+    },
+    {
+      tab: { en: '05 · The Twist', zh: '05 · 结局与意外顿悟' },
+      kicker: { en: 'ACT 5 · OUTCOME & HONEST REFLECTION', zh: '第五幕 · 30 分钟交卷，以及离职那天的遗憾' },
+      title: { en: '6 days became 30 minutes — then leaving taught me the hardest lesson', zh: '6 天变 30 分钟；但离职交接那天，我发现了它的致命盲区' },
+      paragraphs: {
+        en: [
+          'The results were unmistakable: month-end close dropped from 6 days to 30 minutes, with zero IT budget and zero month-end data surprises for 13 straight months.',
+          'But when I eventually moved to a new bank, handover exposed a blind spot: my colleagues could click "Run" effortlessly, yet froze whenever an upstream file changed. I had built a system that ran without me — not one that others could truly understand and evolve. Fixing that blind spot became the entire mission of my next project: CRRA.'
+        ],
+        zh: [
+          '结果立竿见影：零 IT 投入，月底关账从 6 天缩短到 30 分钟，连续 13 个月月底零突发错数，所有 5 类监管报表一键生成。',
+          '可当我后来离职交接时，却撞上了一个意料之外的盲区：接手的同事点“运行”按钮极其丝滑，可一旦上游文件格式微调，他们立刻卡壳。我建了一套“能跑”的系统，却没让接班人真正“读懂并拥有它”。正是这次遗憾，催生了我下一个更宏大的项目——CRRA。'
+        ]
+      },
+      takeaway: {
+        en: 'Now you know the human story! Scroll down to Layer 2 to inspect the actual architecture, data tables, and Alteryx flows.',
+        zh: '故事讲完了！接下来进入第二层，你可以像拆手表一样，亲自点开看背后的架构图、5 层数据样例与设计权衡。'
+      },
+      svg: `
+        <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
+          <rect width="380" height="230" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="20" y="28" font-size="10" font-weight="700" fill="#2563eb" letter-spacing="1">OUTCOME &amp; THE LESSON THAT BIRTHED CRRA</text>
+
+          <rect x="20" y="46" width="162" height="72" rx="9" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="101" y="74" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">6d → 30m</text>
+          <text x="101" y="94" text-anchor="middle" font-size="9.5" font-weight="600" fill="#047857">0 Surprises · 13 Months</text>
+          <text x="101" y="108" text-anchor="middle" font-size="8.5" fill="#059669">0 IT Resources Used</text>
+
+          <rect x="198" y="46" width="162" height="72" rx="9" fill="#fffbeb" stroke="#fbbf24"/>
+          <text x="279" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">HANDOVER GAP</text>
+          <text x="279" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">✓ Can Run Fluently</text>
+          <text x="279" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">✗ Stuck When Rules Change</text>
+
+          <rect x="20" y="136" width="340" height="72" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="190" y="160" text-anchor="middle" font-size="11" font-weight="800" fill="#1e3a8a">Operation ≠ Ownership</text>
+          <text x="190" y="179" text-anchor="middle" font-size="9.8" fill="#1e40af">This honest reflection became the #1 design rule</text>
+          <text x="190" y="195" text-anchor="middle" font-size="9.8" fill="#1e40af">for the sequel project → Project CRRA (900+ reports)</text>
+        </svg>`
+    }
+  ];
+
+  let currentStory = 0;
+
+  function renderStory() {
+    const lang = getLang();
+    const s = ODEL_STORY[currentStory];
+    const total = ODEL_STORY.length;
+
+    // Chapter pills
+    document.getElementById('storyChapters').innerHTML = ODEL_STORY.map((item, idx) =>
+      `<button class="story-ch-btn ${idx === currentStory ? 'active' : ''}" data-idx="${idx}">${item.tab[lang]}</button>`
+    ).join('');
+    document.querySelectorAll('#storyChapters .story-ch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStory = Number(btn.dataset.idx);
+        renderStory();
+      });
+    });
+
+    document.getElementById('storyProgress').textContent = `${currentStory + 1} / ${total}`;
+
+    const paras = s.paragraphs[lang].map(p => `<p>${p}</p>`).join('');
+    document.getElementById('storyStage').innerHTML = `
+      <div class="story-copy">
+        <div class="story-kicker">${s.kicker[lang]}</div>
+        <h3 class="story-headline">${s.title[lang]}</h3>
+        ${paras}
+        <div class="story-takeaway">${s.takeaway[lang]}</div>
+      </div>
+      <div class="story-visual">${s.svg}</div>
+    `;
+
+    const prevLabel = lang === 'zh' ? '← 上一幕' : '← Previous';
+    const nextLabel = lang === 'zh' ? '下一幕 →' : 'Next Scene →';
+    const deepLabel = lang === 'zh' ? '进入第二层：硬核架构深挖 ↓' : 'Enter Layer 2: Technical Deep-Dive ↓';
+
+    const rightBtn = currentStory < total - 1
+      ? `<button class="story-nav-btn primary" id="storyNextBtn">${nextLabel}</button>`
+      : `<a href="#layer-2" class="story-nav-btn primary">${deepLabel}</a>`;
+
+    document.getElementById('storyFooter').innerHTML = `
+      <button class="story-nav-btn" id="storyPrevBtn" ${currentStory === 0 ? 'disabled' : ''}>${prevLabel}</button>
+      <span style="font-size:12px; color:var(--muted);">${lang === 'zh' ? '点击上方章节或按钮翻页' : 'Click chapter tabs or Next to read'}</span>
+      ${rightBtn}
+    `;
+
+    const prevBtn = document.getElementById('storyPrevBtn');
+    if (prevBtn) prevBtn.addEventListener('click', () => { if (currentStory > 0) { currentStory--; renderStory(); } });
+    const nextBtn = document.getElementById('storyNextBtn');
+    if (nextBtn) nextBtn.addEventListener('click', () => { if (currentStory < total - 1) { currentStory++; renderStory(); } });
+  }
+
   function renderAllDynamic() {
     updateLangButton();
+    renderStory();
     renderBA();
     renderInspector();
     applyTrace();
