@@ -11,13 +11,18 @@
   <meta property="og:description" content="How a 6-day monthly reporting crisis turned into a calm 30-minute close with zero IT resources." />
   <meta property="og:url" content="https://jonathanzhuxh.github.io/project_odel/" />
   <meta property="og:image" content="https://jonathanzhuxh.github.io/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="A Banker's Monthly Nightmare — OD/EL Story | Jonathan Zhu" />
+  <meta name="twitter:description" content="How a 6-day monthly reporting crisis turned into a calm 30-minute close with zero IT resources." />
+  <meta name="twitter:image" content="https://jonathanzhuxh.github.io/assets/avatar.jpg" />
   <link rel="icon" type="image/svg+xml" href="https://jonathanzhuxh.github.io/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script>
     (function () {
-      var lang = localStorage.getItem('jz-lang') || 'en';
+      var lang = 'en';
+      try { lang = localStorage.getItem('jz-lang') || 'en'; } catch (_) {}
       document.documentElement.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     })();
@@ -163,28 +168,8 @@
     .hero-title em { font-style: normal; color: var(--accent); }
     .hero-subtitle {
       font-size: 18px; line-height: 1.8; color: var(--body);
-      max-width: 680px; margin-bottom: 32px;
+      max-width: 680px; margin-bottom: 0;
     }
-    .hero-cta-row {
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 24px; border-radius: 10px;
-      background: var(--heading); color: #fff;
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      box-shadow: var(--shadow-sm); transition: all 0.2s;
-    }
-    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 22px; border-radius: 10px;
-      background: var(--surface); color: var(--heading);
-      border: 1px solid var(--border-strong);
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
     /* ── Spacious 5-Act Editorial Chapters ── */
     .act {
@@ -360,6 +345,10 @@
     /* Scroll reveal */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 720px) {
+      .nav-back, .nav-deep, .lang-toggle, .art-toggle-btn { min-height: 44px; display: inline-flex; align-items: center; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
@@ -370,9 +359,9 @@
 <div class="glow-top"></div>
 <div class="glow-right"></div>
 
-<nav>
+<nav aria-label="Primary">
   <a href="https://jonathanzhuxh.github.io/" class="nav-back">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M19 12H5M12 5l-7 7 7 7"/>
     </svg>
     Jonathan Zhu
@@ -395,7 +384,7 @@
   </div>
 </nav>
 
-<div class="page">
+<main class="page">
 
   <!-- ==================== HERO ==================== -->
   <header class="story-hero">
@@ -444,31 +433,43 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1.2">SHARED FOLDER · DAY 1 REALITY</text>
-
-        <!-- Chaotic Excel pile -->
         <rect x="26" y="54" width="150" height="62" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.5" transform="rotate(-4 101 85)"/>
-        <text x="101" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">OD_Final_v7_USE_THIS.xlsx</text>
-        <text x="101" y="99" text-anchor="middle" font-size="9.5" fill="#e11d48">#REF! · 14 hidden tabs</text>
-
         <rect x="172" y="64" width="152" height="62" rx="9" fill="#ffffff" stroke="#fda4af" stroke-width="1.5" transform="rotate(3 248 95)"/>
-        <text x="248" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">EL_Manual_Copy2020.xlsx</text>
-        <text x="248" y="109" text-anchor="middle" font-size="9.5" fill="#e11d48">Who edited this last?</text>
-
         <rect x="40" y="142" width="176" height="62" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-        <text x="128" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Handover SOP &amp; Dictionary</text>
-        <text x="128" y="187" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">EMPTY · 0 FILES</text>
-
-        <!-- Red COVID Stamp -->
         <g transform="rotate(-6 322 174)">
           <rect x="244" y="138" width="166" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-          <text x="327" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">COVID LOCKDOWN</text>
-          <text x="327" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">IT Headcount: 0</text>
-          <text x="327" y="199" text-anchor="middle" font-size="9.5" fill="#b45309">Project Budget: $0</text>
+          <g class="i18n-en">
+            <text x="327" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">COVID LOCKDOWN</text>
+            <text x="327" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">IT Headcount: 0</text>
+            <text x="327" y="199" text-anchor="middle" font-size="9.5" fill="#b45309">Project Budget: $0</text>
+          </g>
+          <g class="i18n-zh">
+            <text x="327" y="164" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">疫情封控期间</text>
+            <text x="327" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">IT 人力支持：0</text>
+            <text x="327" y="199" text-anchor="middle" font-size="9.5" fill="#b45309">系统预算：$0</text>
+          </g>
         </g>
-
         <rect x="26" y="232" width="388" height="36" rx="8" fill="#ffe4e6"/>
-        <text x="220" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">Nobody left to ask. Regulatory clock still ticking.</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1.2">SHARED FOLDER · DAY 1 REALITY</text>
+          <text x="101" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">OD_Final_v7_USE_THIS.xlsx</text>
+          <text x="101" y="99" text-anchor="middle" font-size="9.5" fill="#e11d48">#REF! · 14 hidden tabs</text>
+          <text x="248" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">EL_Manual_Copy2020.xlsx</text>
+          <text x="248" y="109" text-anchor="middle" font-size="9.5" fill="#e11d48">Who edited this last?</text>
+          <text x="128" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Handover SOP &amp; Dictionary</text>
+          <text x="128" y="187" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">EMPTY · 0 FILES</text>
+          <text x="220" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">Nobody left to ask. Regulatory clock still ticking.</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1">共享文件夹 · 接手第一天现场</text>
+          <text x="101" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">OD_最终版_v7_用这个.xlsx</text>
+          <text x="101" y="99" text-anchor="middle" font-size="9.5" fill="#e11d48">#REF! 报错 · 14 个隐藏页</text>
+          <text x="248" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">EL_手工副本_2020.xlsx</text>
+          <text x="248" y="109" text-anchor="middle" font-size="9.5" fill="#e11d48">最后到底谁改过？</text>
+          <text x="128" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">交接 SOP 与字段字典</text>
+          <text x="128" y="187" text-anchor="middle" font-size="10.5" font-weight="800" fill="#e11d48">空空如也 · 0 份文档</text>
+          <text x="220" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">无人可问，但监管报送倒计时每天照走。</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -498,33 +499,38 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1.2">THE MONTHLY STRESS CURVE</text>
-
-        <!-- Quiet 22 days -->
         <rect x="24" y="56" width="246" height="122" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-        <text x="147" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Days 1 – 22: "Looks Fine..."</text>
-        <!-- Snowballing red dots -->
         <circle cx="54" cy="126" r="5" fill="#fecdd3"/>
         <circle cx="94" cy="122" r="7" fill="#fda4af"/>
         <circle cx="138" cy="116" r="9" fill="#fb7185"/>
         <circle cx="186" cy="109" r="12" fill="#f43f5e"/>
         <circle cx="238" cy="100" r="15" fill="#e11d48"/>
-        <text x="147" y="164" text-anchor="middle" font-size="9.8" font-weight="600" fill="#be123c">Hidden errors quietly snowballing unseen</text>
-
-        <!-- Explosion arrow -->
         <path d="M 274 116 L 296 116" stroke="#e11d48" stroke-width="3"/>
         <polygon points="296,109 308,116 296,123" fill="#e11d48"/>
-
-        <!-- 6-day red wall -->
         <rect x="312" y="56" width="104" height="122" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
-        <text x="364" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#be123c">6 Days</text>
-        <text x="364" y="119" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">DEADLINE</text>
-        <text x="364" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">PANIC</text>
-        <text x="364" y="160" text-anchor="middle" font-size="9" fill="#e11d48">All errors hit at once</text>
-
         <rect x="24" y="198" width="392" height="68" rx="10" fill="#ffffff" stroke="#fecdd3"/>
-        <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">The Real Trap:</text>
-        <text x="220" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Tracing a 3-week-old error with the regulator waiting = pure misery.</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1.2">THE MONTHLY STRESS CURVE</text>
+          <text x="147" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">Days 1 – 22: "Looks Fine..."</text>
+          <text x="147" y="164" text-anchor="middle" font-size="9.8" font-weight="600" fill="#be123c">Hidden errors quietly snowballing unseen</text>
+          <text x="364" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#be123c">6 Days</text>
+          <text x="364" y="119" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">DEADLINE</text>
+          <text x="364" y="136" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">PANIC</text>
+          <text x="364" y="160" text-anchor="middle" font-size="9" fill="#e11d48">All errors hit at once</text>
+          <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">The Real Trap:</text>
+          <text x="220" y="246" text-anchor="middle" font-size="10.5" fill="#475569">Tracing a 3-week-old error with the regulator waiting = pure misery.</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#be123c" letter-spacing="1">月度压力引爆曲线</text>
+          <text x="147" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">第 1–22 工作日：“看似风平浪静”</text>
+          <text x="147" y="164" text-anchor="middle" font-size="9.8" font-weight="600" fill="#be123c">隐蔽小错在暗处滚雪球式越积越多</text>
+          <text x="364" y="96" text-anchor="middle" font-size="24" font-weight="800" fill="#be123c">6 天</text>
+          <text x="364" y="120" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">月底截止</text>
+          <text x="364" y="137" text-anchor="middle" font-size="10.5" font-weight="800" fill="#9f1239">高压救火</text>
+          <text x="364" y="160" text-anchor="middle" font-size="9" fill="#e11d48">所有旧雷同时引爆</text>
+          <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">真正的陷阱：</text>
+          <text x="220" y="246" text-anchor="middle" font-size="10.5" fill="#475569">监管等着交表，却要追查三周前没人记得的错账 = 纯粹煎熬。</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -554,32 +560,40 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#0f766e" letter-spacing="1.2">THE "AHA!" MOMENT · ONE 5-DRAWER CABINET</text>
-
-        <!-- Messy left -->
         <rect x="24" y="68" width="112" height="58" rx="9" fill="#ffffff" stroke="#94a3b8"/>
-        <text x="80" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Overdrafts (OD)</text>
-        <text x="80" y="112" text-anchor="middle" font-size="9.5" fill="#64748b">Daily moves</text>
-
         <rect x="24" y="164" width="112" height="58" rx="9" fill="#fffbeb" stroke="#f59e0b"/>
-        <text x="80" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Entrusted (EL)</text>
-        <text x="80" y="208" text-anchor="middle" font-size="9.5" fill="#b45309">Rare, long-term</text>
-
         <path d="M 136 97 L 182 145 M 136 193 L 182 145" stroke="#059669" stroke-width="2.4"/>
         <polygon points="182,139 194,145 182,151" fill="#059669"/>
-
-        <!-- 5 clean drawers -->
         <rect x="200" y="52" width="216" height="214" rx="12" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
         <rect x="214" y="66" width="188" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="308" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">1. Who Borrowed (Customer)</text>
         <rect x="214" y="104" width="188" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="308" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">2. What Deal (Contract)</text>
         <rect x="214" y="142" width="188" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="308" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">3. Which Loan (Note)</text>
         <rect x="214" y="180" width="188" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="308" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">4. What Changed (Movement)</text>
         <rect x="214" y="218" width="188" height="30" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="308" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">5. Who Backs It (Guarantee)</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#0f766e" letter-spacing="1.2">THE "AHA!" MOMENT · ONE 5-DRAWER CABINET</text>
+          <text x="80" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Overdrafts (OD)</text>
+          <text x="80" y="112" text-anchor="middle" font-size="9.5" fill="#64748b">Daily moves</text>
+          <text x="80" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Entrusted (EL)</text>
+          <text x="80" y="208" text-anchor="middle" font-size="9.5" fill="#b45309">Rare, long-term</text>
+          <text x="308" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">1. Who Borrowed (Customer)</text>
+          <text x="308" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">2. What Deal (Contract)</text>
+          <text x="308" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">3. Which Loan (Note)</text>
+          <text x="308" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">4. What Changed (Movement)</text>
+          <text x="308" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">5. Who Backs It (Guarantee)</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#0f766e" letter-spacing="1">破局顿悟 · 共用同一个五层收纳柜</text>
+          <text x="80" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">透支账户 (OD)</text>
+          <text x="80" y="112" text-anchor="middle" font-size="9.5" fill="#64748b">每日高频变动</text>
+          <text x="80" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">委托贷款 (EL)</text>
+          <text x="80" y="208" text-anchor="middle" font-size="9.5" fill="#b45309">低频 · 长周期</text>
+          <text x="308" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">1. 谁借的（企业客户层）</text>
+          <text x="308" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">2. 什么合同（贷款合同层）</text>
+          <text x="308" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">3. 哪笔借据（逐笔借据层）</text>
+          <text x="308" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">4. 怎么变动（放还款流水层）</text>
+          <text x="308" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">5. 谁来担保（押品担保层）</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -644,24 +658,33 @@
     <div class="act-art">
       <svg viewBox="0 0 440 290" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
         <rect width="440" height="290" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
-        <text x="24" y="34" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">THE HANDOVER REVELATION</text>
-
         <rect x="24" y="54" width="186" height="96" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
-        <text x="117" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">✓ Operation Worked</text>
-        <text x="117" y="106" text-anchor="middle" font-size="10.5" fill="#047857">6 days → 30 min close</text>
-        <text x="117" y="124" text-anchor="middle" font-size="10.5" fill="#047857">Colleagues ran it daily</text>
-
         <rect x="230" y="54" width="186" height="96" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.5"/>
-        <text x="323" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">✗ Ownership Missing</text>
-        <text x="323" y="106" text-anchor="middle" font-size="10.5" fill="#b45309">Format changed → Stuck</text>
-        <text x="323" y="124" text-anchor="middle" font-size="10.5" fill="#b45309">Couldn't evolve logic</text>
-
         <path d="M 220 156 L 220 182" stroke="#2563eb" stroke-width="2.5"/>
         <polygon points="214,180 220,190 226,180" fill="#2563eb"/>
-
         <rect x="24" y="194" width="392" height="72" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-        <text x="220" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">The Lesson That Shaped Everything After</text>
-        <text x="220" y="244" text-anchor="middle" font-size="10.5" fill="#1e40af">Next time, build so the team owns it — even after you leave.</text>
+        <g class="i18n-en">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1.2">THE HANDOVER REVELATION</text>
+          <text x="117" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">✓ Operation Worked</text>
+          <text x="117" y="106" text-anchor="middle" font-size="10.5" fill="#047857">6 days → 30 min close</text>
+          <text x="117" y="124" text-anchor="middle" font-size="10.5" fill="#047857">Colleagues ran it daily</text>
+          <text x="323" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">✗ Ownership Missing</text>
+          <text x="323" y="106" text-anchor="middle" font-size="10.5" fill="#b45309">Format changed → Stuck</text>
+          <text x="323" y="124" text-anchor="middle" font-size="10.5" fill="#b45309">Couldn't evolve logic</text>
+          <text x="220" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">The Lesson That Shaped Everything After</text>
+          <text x="220" y="244" text-anchor="middle" font-size="10.5" fill="#1e40af">Next time, build so the team owns it — even after you leave.</text>
+        </g>
+        <g class="i18n-zh">
+          <text x="24" y="34" font-size="11" font-weight="800" fill="#b45309" letter-spacing="1">离职交接后的真实反思</text>
+          <text x="117" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">✓ 操作层跑通了</text>
+          <text x="117" y="106" text-anchor="middle" font-size="10.5" fill="#047857">6 天 → 30 分钟关账</text>
+          <text x="117" y="124" text-anchor="middle" font-size="10.5" fill="#047857">同事每天按按钮运行</text>
+          <text x="323" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">✗ 缺乏独立掌控权</text>
+          <text x="323" y="106" text-anchor="middle" font-size="10.5" fill="#b45309">上游微调 → 立刻卡壳</text>
+          <text x="323" y="124" text-anchor="middle" font-size="10.5" fill="#b45309">接班人无法自主改造</text>
+          <text x="220" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">塑造之后所有项目的第一性原则</text>
+          <text x="220" y="244" text-anchor="middle" font-size="10.5" fill="#1e40af">下一次从第一天起就做透明白盒：人走了，团队照样改得动。</text>
+        </g>
       </svg>
     </div>
   </article>
@@ -715,7 +738,7 @@
     </div>
   </section>
 
-</div>
+</main>
 
 <footer>
   <a href="https://jonathanzhuxh.github.io/">← Jonathan Zhu</a> &nbsp;·&nbsp; Singapore
@@ -729,6 +752,7 @@
   let deskMode = 'new';
 
   function renderDeskVisual() {
+    const lang = getLang();
     const el = document.getElementById('deskVisual');
     const bOld = document.getElementById('btnDeskOld');
     const bNew = document.getElementById('btnDeskNew');
@@ -736,38 +760,80 @@
     bNew.className = 'art-toggle-btn' + (deskMode === 'new' ? ' active-good' : '');
 
     if (deskMode === 'old') {
+      const copy = lang === 'zh'
+        ? {
+            title: '旧习惯：把所有问题全堆到月底大扫除',
+            leftTitle: '平时 22 天：每天 0 分钟',
+            leftSub1: '脏碗越攒越多，全部堆在水槽里',
+            leftSub2: '不到报送截止日没人看源数据',
+            rightNum: '6 天',
+            rightSub1: '月底关账危机',
+            rightSub2: '熬夜救火排雷',
+            bottom: '月中看似省事——结果每个月底准时引爆。'
+          }
+        : {
+            title: 'OLD HABIT: BATCH EVERYTHING TO MONTH-END',
+            leftTitle: 'Days 1 – 22: 0 min/day',
+            leftSub1: 'Dirty dishes pile up in the sink',
+            leftSub2: 'Nobody looks until the deadline',
+            rightNum: '6 Days',
+            rightSub1: 'Month-End Crisis',
+            rightSub2: 'Late-night panic',
+            bottom: 'Feels easier mid-month — explodes every single close.'
+          };
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#fff1f2" stroke="#fda4af"/>
-          <text x="220" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">OLD HABIT: BATCH EVERYTHING TO MONTH-END</text>
+          <text x="220" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9f1239">${copy.title}</text>
           <rect x="24" y="54" width="240" height="106" rx="9" fill="#ffffff" stroke="#fecdd3"/>
-          <text x="144" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">Days 1 – 22: 0 min/day</text>
-          <text x="144" y="112" text-anchor="middle" font-size="10.5" fill="#be123c">Dirty dishes pile up in the sink</text>
-          <text x="144" y="134" text-anchor="middle" font-size="10" fill="#e11d48">Nobody looks until the deadline</text>
+          <text x="144" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">${copy.leftTitle}</text>
+          <text x="144" y="112" text-anchor="middle" font-size="10.5" fill="#be123c">${copy.leftSub1}</text>
+          <text x="144" y="134" text-anchor="middle" font-size="10" fill="#e11d48">${copy.leftSub2}</text>
           <rect x="280" y="54" width="136" height="106" rx="9" fill="#e11d48"/>
-          <text x="348" y="98" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">6 Days</text>
-          <text x="348" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffe4e6">Month-End Crisis</text>
-          <text x="348" y="142" text-anchor="middle" font-size="9.5" fill="#fecdd3">Late-night panic</text>
-          <text x="220" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">Feels easier mid-month — explodes every single close.</text>
+          <text x="348" y="98" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">${copy.rightNum}</text>
+          <text x="348" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffe4e6">${copy.rightSub1}</text>
+          <text x="348" y="142" text-anchor="middle" font-size="9.5" fill="#fecdd3">${copy.rightSub2}</text>
+          <text x="220" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">${copy.bottom}</text>
         </svg>`;
     } else {
+      const copy = lang === 'zh'
+        ? {
+            title: '新习惯：每天早上 5 分钟数据卫生',
+            leftTitle: '每个工作日早上 · ~5 分钟',
+            chip: '5分',
+            leftSub: '异常 24 小时内当场抓出，零心理压力',
+            rightNum: '30 分钟',
+            rightSub1: '一键关账出表',
+            rightSub2: '5 套报表 + 底稿就绪',
+            bottom: '连续 13 个月底零突发意外、零熬夜救火。'
+          }
+        : {
+            title: 'NEW HABIT: 5-MINUTE DAILY HYGIENE',
+            leftTitle: 'Every Morning · ~5 min',
+            chip: '5m',
+            leftSub: 'Typos caught in 24h, zero pressure',
+            rightNum: '30 Min',
+            rightSub1: '1-Click Close',
+            rightSub2: '5 Reports + WP Ready',
+            bottom: '0 month-end surprises across 13 consecutive months.'
+          };
       el.innerHTML = `
         <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" font-family="'Plus Jakarta Sans','Inter','Noto Sans SC',sans-serif">
           <rect width="440" height="245" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
-          <text x="220" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">NEW HABIT: 5-MINUTE DAILY HYGIENE</text>
+          <text x="220" y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">${copy.title}</text>
           <rect x="24" y="54" width="240" height="106" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
-          <text x="144" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Every Morning · ~5 min</text>
-          <rect x="42" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="59" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">5m</text>
-          <rect x="84" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="101" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">5m</text>
-          <rect x="126" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="143" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">5m</text>
-          <rect x="168" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="185" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">5m</text>
+          <text x="144" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">${copy.leftTitle}</text>
+          <rect x="42" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="59" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${copy.chip}</text>
+          <rect x="84" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="101" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${copy.chip}</text>
+          <rect x="126" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="143" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${copy.chip}</text>
+          <rect x="168" y="96" width="34" height="24" rx="5" fill="#d1fae5"/><text x="185" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">${copy.chip}</text>
           <rect x="210" y="96" width="36" height="24" rx="5" fill="#d1fae5"/><text x="228" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">...</text>
-          <text x="144" y="144" text-anchor="middle" font-size="9.8" fill="#059669">Typos caught in 24h, zero pressure</text>
+          <text x="144" y="144" text-anchor="middle" font-size="9.8" fill="#059669">${copy.leftSub}</text>
           <rect x="280" y="54" width="136" height="106" rx="9" fill="#2563eb"/>
-          <text x="348" y="98" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">30 Min</text>
-          <text x="348" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dbeafe">1-Click Close</text>
-          <text x="348" y="142" text-anchor="middle" font-size="9.5" fill="#bfdbfe">5 Reports + WP Ready</text>
-          <text x="220" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">0 month-end surprises across 13 consecutive months.</text>
+          <text x="348" y="98" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">${copy.rightNum}</text>
+          <text x="348" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dbeafe">${copy.rightSub1}</text>
+          <text x="348" y="142" text-anchor="middle" font-size="9.5" fill="#bfdbfe">${copy.rightSub2}</text>
+          <text x="220" y="206" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">${copy.bottom}</text>
         </svg>`;
     }
   }
@@ -787,8 +853,9 @@
       const next = getLang() === 'zh' ? 'en' : 'zh';
       document.documentElement.setAttribute('data-lang', next);
       document.documentElement.lang = next === 'zh' ? 'zh-CN' : 'en';
-      localStorage.setItem('jz-lang', next);
+      try { localStorage.setItem('jz-lang', next); } catch (_) {}
       updateLangBtn();
+      renderDeskVisual();
     });
 
     document.getElementById('btnDeskOld').addEventListener('click', () => { deskMode = 'old'; renderDeskVisual(); });
